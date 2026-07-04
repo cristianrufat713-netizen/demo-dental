@@ -1,0 +1,1074 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Clínica Dental Sonrisa | Dentistas en Valencia</title>
+<meta name="description" content="Clínica Dental Sonrisa en Valencia. Implantes, ortodoncia invisible, blanqueamiento y más. Primera consulta gratuita. Más de 15 años de experiencia.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --azul-oscuro:#1a3a5c;
+    --azul-oscuro-2:#132c47;
+    --azul-claro:#4a90d9;
+    --dorado:#c9a84c;
+    --blanco:#ffffff;
+    --gris-claro:#f5f8fb;
+    --gris-texto:#5a6b7b;
+    --sombra:0 10px 30px rgba(26,58,92,0.08);
+    --sombra-fuerte:0 20px 50px rgba(26,58,92,0.15);
+  }
+
+  *{margin:0;padding:0;box-sizing:border-box;}
+
+  html{scroll-behavior:smooth;}
+
+  body{
+    font-family:'Inter',sans-serif;
+    color:var(--azul-oscuro);
+    line-height:1.6;
+    overflow-x:hidden;
+    background:var(--blanco);
+  }
+
+  h1,h2,h3,h4{
+    font-family:'Playfair Display',serif;
+    line-height:1.2;
+  }
+
+  a{text-decoration:none;color:inherit;}
+  ul{list-style:none;}
+  img{max-width:100%;display:block;}
+
+  .container{
+    max-width:1200px;
+    margin:0 auto;
+    padding:0 24px;
+  }
+
+  .btn{
+    display:inline-block;
+    padding:14px 32px;
+    border-radius:50px;
+    font-weight:600;
+    font-size:0.95rem;
+    cursor:pointer;
+    transition:all 0.3s ease;
+    border:2px solid transparent;
+  }
+
+  .btn-primary{
+    background:var(--azul-claro);
+    color:var(--blanco);
+    box-shadow:0 8px 20px rgba(74,144,217,0.35);
+  }
+  .btn-primary:hover{
+    background:#3a7dc4;
+    transform:translateY(-3px);
+    box-shadow:0 12px 25px rgba(74,144,217,0.45);
+  }
+
+  .btn-outline{
+    border:2px solid rgba(255,255,255,0.7);
+    color:var(--blanco);
+  }
+  .btn-outline:hover{
+    background:var(--blanco);
+    color:var(--azul-oscuro);
+    transform:translateY(-3px);
+  }
+
+  .btn-gold{
+    background:var(--dorado);
+    color:var(--azul-oscuro-2);
+    box-shadow:0 8px 20px rgba(201,168,76,0.35);
+  }
+  .btn-gold:hover{
+    background:#b6963f;
+    transform:translateY(-3px);
+  }
+
+  .section-tag{
+    display:inline-block;
+    color:var(--dorado);
+    font-weight:700;
+    letter-spacing:2px;
+    text-transform:uppercase;
+    font-size:0.8rem;
+    margin-bottom:12px;
+  }
+
+  .section-title{
+    font-size:2.4rem;
+    color:var(--azul-oscuro);
+    margin-bottom:16px;
+  }
+
+  .section-subtitle{
+    color:var(--gris-texto);
+    font-size:1.1rem;
+    max-width:600px;
+    margin-bottom:48px;
+  }
+
+  .center{
+    text-align:center;
+    margin-left:auto;
+    margin-right:auto;
+  }
+
+  /* ===== ANIMACIONES ===== */
+  @keyframes fadeInUp{
+    from{opacity:0; transform:translateY(30px);}
+    to{opacity:1; transform:translateY(0);}
+  }
+  @keyframes fadeIn{
+    from{opacity:0;}
+    to{opacity:1;}
+  }
+  @keyframes floatSlow{
+    0%,100%{transform:translateY(0);}
+    50%{transform:translateY(-12px);}
+  }
+
+  .animate-in{
+    opacity:0;
+    animation:fadeInUp 0.8s ease forwards;
+  }
+  .animate-in.visible{
+    opacity:0;
+    animation-play-state:running;
+  }
+  [data-animate]{
+    opacity:0;
+    transform:translateY(30px);
+    transition:opacity 0.7s ease, transform 0.7s ease;
+  }
+  [data-animate].in-view{
+    opacity:1;
+    transform:translateY(0);
+  }
+
+  /* ===== NAVBAR ===== */
+  header{
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    background:rgba(255,255,255,0.95);
+    backdrop-filter:blur(10px);
+    z-index:1000;
+    box-shadow:0 2px 20px rgba(26,58,92,0.06);
+    transition:padding 0.3s ease;
+  }
+
+  nav{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:18px 24px;
+    max-width:1200px;
+    margin:0 auto;
+  }
+
+  .logo{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    font-family:'Playfair Display',serif;
+    font-weight:700;
+    font-size:1.3rem;
+    color:var(--azul-oscuro);
+  }
+
+  .logo-icon{
+    width:42px;
+    height:42px;
+    border-radius:50%;
+    background:linear-gradient(135deg,var(--azul-claro),var(--azul-oscuro));
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:1.3rem;
+    flex-shrink:0;
+  }
+
+  .nav-links{
+    display:flex;
+    align-items:center;
+    gap:36px;
+  }
+
+  .nav-links a{
+    font-weight:500;
+    font-size:0.95rem;
+    color:var(--azul-oscuro);
+    position:relative;
+    transition:color 0.2s ease;
+  }
+  .nav-links a::after{
+    content:'';
+    position:absolute;
+    bottom:-6px;
+    left:0;
+    width:0;
+    height:2px;
+    background:var(--dorado);
+    transition:width 0.3s ease;
+  }
+  .nav-links a:hover::after{width:100%;}
+  .nav-links a:hover{color:var(--azul-claro);}
+
+  .nav-cta{
+    display:flex;
+    align-items:center;
+    gap:20px;
+  }
+
+  .nav-mobile-cta{display:none;}
+
+  .hamburger{
+    display:none;
+    flex-direction:column;
+    gap:5px;
+    cursor:pointer;
+    background:none;
+    border:none;
+    padding:8px;
+    z-index:1100;
+  }
+  .hamburger span{
+    width:26px;
+    height:3px;
+    background:var(--azul-oscuro);
+    border-radius:3px;
+    transition:all 0.3s ease;
+  }
+  .hamburger.active span:nth-child(1){transform:translateY(8px) rotate(45deg);}
+  .hamburger.active span:nth-child(2){opacity:0;}
+  .hamburger.active span:nth-child(3){transform:translateY(-8px) rotate(-45deg);}
+
+  /* ===== HERO ===== */
+  .hero{
+    position:relative;
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    padding:140px 0 80px;
+    background:linear-gradient(135deg,var(--azul-oscuro-2) 0%,var(--azul-oscuro) 55%,#20507d 100%);
+    overflow:hidden;
+    color:var(--blanco);
+  }
+
+  .hero::before{
+    content:'';
+    position:absolute;
+    top:-100px;
+    right:-100px;
+    width:500px;
+    height:500px;
+    background:radial-gradient(circle,rgba(74,144,217,0.25),transparent 70%);
+    border-radius:50%;
+  }
+  .hero::after{
+    content:'';
+    position:absolute;
+    bottom:-150px;
+    left:-100px;
+    width:400px;
+    height:400px;
+    background:radial-gradient(circle,rgba(201,168,76,0.15),transparent 70%);
+    border-radius:50%;
+  }
+
+  .hero-content{
+    position:relative;
+    z-index:2;
+    max-width:720px;
+    margin:0 auto;
+    text-align:center;
+  }
+
+  .hero-eyebrow{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    background:rgba(255,255,255,0.1);
+    border:1px solid rgba(255,255,255,0.25);
+    padding:8px 20px;
+    border-radius:50px;
+    font-size:0.85rem;
+    font-weight:600;
+    letter-spacing:1px;
+    margin-bottom:28px;
+    animation:fadeInUp 0.8s ease forwards;
+  }
+
+  .hero h1{
+    font-size:3.4rem;
+    margin-bottom:22px;
+    animation:fadeInUp 0.8s ease 0.1s forwards;
+    opacity:0;
+  }
+
+  .hero p.subtitle{
+    font-size:1.2rem;
+    color:rgba(255,255,255,0.85);
+    margin-bottom:40px;
+    animation:fadeInUp 0.8s ease 0.25s forwards;
+    opacity:0;
+  }
+
+  .hero-buttons{
+    display:flex;
+    gap:18px;
+    justify-content:center;
+    flex-wrap:wrap;
+    margin-bottom:56px;
+    animation:fadeInUp 0.8s ease 0.4s forwards;
+    opacity:0;
+  }
+
+  .trust-bar{
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:center;
+    align-items:center;
+    gap:14px;
+    color:rgba(255,255,255,0.8);
+    font-size:0.95rem;
+    font-weight:500;
+    animation:fadeInUp 0.8s ease 0.55s forwards;
+    opacity:0;
+  }
+  .trust-bar span{color:var(--dorado);}
+  .trust-divider{
+    width:5px;
+    height:5px;
+    border-radius:50%;
+    background:rgba(255,255,255,0.4);
+  }
+
+  /* ===== SERVICIOS ===== */
+  .services{
+    padding:110px 0;
+    background:var(--blanco);
+  }
+
+  .services-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:32px;
+  }
+
+  .service-card{
+    background:var(--gris-claro);
+    border-radius:20px;
+    padding:40px 32px;
+    transition:transform 0.35s ease, box-shadow 0.35s ease;
+    border:1px solid transparent;
+  }
+  .service-card:hover{
+    transform:translateY(-10px);
+    box-shadow:var(--sombra-fuerte);
+    border-color:rgba(74,144,217,0.15);
+    background:var(--blanco);
+  }
+
+  .service-icon{
+    width:64px;
+    height:64px;
+    border-radius:16px;
+    background:linear-gradient(135deg,var(--azul-claro),var(--azul-oscuro));
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:1.8rem;
+    margin-bottom:24px;
+  }
+
+  .service-card h3{
+    font-size:1.3rem;
+    margin-bottom:12px;
+    color:var(--azul-oscuro);
+  }
+
+  .service-card p{
+    color:var(--gris-texto);
+    font-size:0.98rem;
+  }
+
+  /* ===== SOBRE NOSOTROS ===== */
+  .about{
+    padding:110px 0;
+    background:var(--gris-claro);
+  }
+
+  .about-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:32px;
+    margin-top:20px;
+  }
+
+  .about-card{
+    background:var(--blanco);
+    padding:44px 32px;
+    border-radius:20px;
+    text-align:center;
+    box-shadow:var(--sombra);
+    transition:transform 0.3s ease;
+  }
+  .about-card:hover{transform:translateY(-8px);}
+
+  .about-icon{
+    width:76px;
+    height:76px;
+    margin:0 auto 24px;
+    border-radius:50%;
+    background:linear-gradient(135deg,rgba(74,144,217,0.15),rgba(201,168,76,0.15));
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:2rem;
+  }
+
+  .about-card h3{
+    font-size:1.25rem;
+    margin-bottom:14px;
+  }
+
+  .about-card p{
+    color:var(--gris-texto);
+    font-size:0.97rem;
+  }
+
+  /* ===== TESTIMONIOS ===== */
+  .testimonials{
+    padding:110px 0;
+    background:var(--azul-oscuro-2);
+    color:var(--blanco);
+    position:relative;
+    overflow:hidden;
+  }
+  .testimonials::before{
+    content:'';
+    position:absolute;
+    top:-120px;
+    left:50%;
+    transform:translateX(-50%);
+    width:600px;
+    height:600px;
+    background:radial-gradient(circle,rgba(74,144,217,0.15),transparent 70%);
+    border-radius:50%;
+  }
+
+  .testimonials .section-title,
+  .testimonials .section-subtitle{
+    color:var(--blanco);
+    position:relative;
+    z-index:2;
+  }
+  .testimonials .section-subtitle{color:rgba(255,255,255,0.75);}
+
+  .testimonials-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:32px;
+    position:relative;
+    z-index:2;
+  }
+
+  .testimonial-card{
+    background:rgba(255,255,255,0.06);
+    border:1px solid rgba(255,255,255,0.12);
+    border-radius:20px;
+    padding:40px 32px;
+    position:relative;
+    backdrop-filter:blur(6px);
+  }
+
+  .quote-mark{
+    font-family:'Playfair Display',serif;
+    font-size:4rem;
+    color:var(--dorado);
+    line-height:1;
+    margin-bottom:12px;
+    opacity:0.8;
+  }
+
+  .testimonial-card p.quote{
+    font-size:1rem;
+    color:rgba(255,255,255,0.9);
+    margin-bottom:24px;
+    min-height:110px;
+  }
+
+  .testimonial-author{
+    display:flex;
+    align-items:center;
+    gap:14px;
+    border-top:1px solid rgba(255,255,255,0.15);
+    padding-top:18px;
+  }
+
+  .author-avatar{
+    width:46px;
+    height:46px;
+    border-radius:50%;
+    background:linear-gradient(135deg,var(--azul-claro),var(--dorado));
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-weight:700;
+    flex-shrink:0;
+  }
+
+  .author-name{font-weight:600; font-size:0.95rem;}
+  .author-treatment{font-size:0.85rem; color:var(--dorado);}
+
+  /* ===== CONTACTO ===== */
+  .contact{
+    padding:110px 0;
+    background:var(--blanco);
+  }
+
+  .contact-grid{
+    display:grid;
+    grid-template-columns:1.1fr 0.9fr;
+    gap:56px;
+    margin-top:20px;
+  }
+
+  .contact-form{
+    background:var(--gris-claro);
+    padding:44px;
+    border-radius:20px;
+    box-shadow:var(--sombra);
+  }
+
+  .form-group{
+    margin-bottom:22px;
+  }
+
+  .form-group label{
+    display:block;
+    font-weight:600;
+    font-size:0.9rem;
+    margin-bottom:8px;
+    color:var(--azul-oscuro);
+  }
+
+  .form-group input,
+  .form-group textarea{
+    width:100%;
+    padding:14px 16px;
+    border:1.5px solid #dde5ee;
+    border-radius:12px;
+    font-family:'Inter',sans-serif;
+    font-size:0.95rem;
+    background:var(--blanco);
+    transition:border-color 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  .form-group input:focus,
+  .form-group textarea:focus{
+    outline:none;
+    border-color:var(--azul-claro);
+    box-shadow:0 0 0 4px rgba(74,144,217,0.12);
+  }
+
+  .form-group textarea{
+    resize:vertical;
+    min-height:130px;
+  }
+
+  .contact-form button{
+    width:100%;
+    border:none;
+    font-family:'Inter',sans-serif;
+  }
+
+  .contact-info{
+    display:flex;
+    flex-direction:column;
+    gap:28px;
+  }
+
+  .info-card{
+    display:flex;
+    gap:18px;
+    align-items:flex-start;
+    background:var(--gris-claro);
+    padding:26px;
+    border-radius:16px;
+  }
+
+  .info-icon{
+    width:50px;
+    height:50px;
+    border-radius:12px;
+    background:linear-gradient(135deg,var(--azul-claro),var(--azul-oscuro));
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:1.3rem;
+    flex-shrink:0;
+  }
+
+  .info-card h4{
+    font-family:'Inter',sans-serif;
+    font-size:1rem;
+    margin-bottom:6px;
+    color:var(--azul-oscuro);
+  }
+
+  .info-card p{
+    color:var(--gris-texto);
+    font-size:0.93rem;
+    line-height:1.5;
+  }
+
+  .map-frame{
+    border-radius:16px;
+    overflow:hidden;
+    box-shadow:var(--sombra);
+    border:none;
+    width:100%;
+    height:220px;
+  }
+
+  /* ===== FOOTER ===== */
+  footer{
+    background:var(--azul-oscuro-2);
+    color:rgba(255,255,255,0.75);
+    padding:70px 0 30px;
+  }
+
+  .footer-grid{
+    display:grid;
+    grid-template-columns:1.5fr 1fr 1fr;
+    gap:48px;
+    padding-bottom:44px;
+    border-bottom:1px solid rgba(255,255,255,0.1);
+  }
+
+  .footer-logo{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    font-family:'Playfair Display',serif;
+    font-weight:700;
+    font-size:1.25rem;
+    color:var(--blanco);
+    margin-bottom:16px;
+  }
+
+  .footer-col h4{
+    font-family:'Inter',sans-serif;
+    color:var(--blanco);
+    font-size:1rem;
+    margin-bottom:20px;
+  }
+
+  .footer-col ul li{margin-bottom:12px;}
+  .footer-col ul li a{
+    font-size:0.93rem;
+    transition:color 0.2s ease;
+  }
+  .footer-col ul li a:hover{color:var(--dorado);}
+
+  .footer-col p{font-size:0.93rem; line-height:1.7;}
+
+  .footer-bottom{
+    text-align:center;
+    padding-top:28px;
+    font-size:0.85rem;
+    color:rgba(255,255,255,0.5);
+  }
+
+  /* ===== RESPONSIVE ===== */
+  @media (max-width:1024px){
+    .services-grid{grid-template-columns:repeat(2,1fr);}
+    .about-grid{grid-template-columns:1fr;}
+    .contact-grid{grid-template-columns:1fr;}
+    .footer-grid{grid-template-columns:1fr 1fr;}
+  }
+
+  @media (max-width:768px){
+    .nav-links{
+      position:fixed;
+      top:0;
+      right:-100%;
+      width:75%;
+      max-width:320px;
+      height:100vh;
+      background:var(--blanco);
+      flex-direction:column;
+      justify-content:center;
+      align-items:flex-start;
+      padding:40px;
+      gap:28px;
+      box-shadow:-10px 0 40px rgba(0,0,0,0.15);
+      transition:right 0.4s ease;
+      z-index:1050;
+    }
+    .nav-links.active{right:0;}
+    .nav-cta .btn-primary{display:none;}
+    .nav-links .nav-mobile-cta{
+      display:inline-block;
+      margin-top:12px;
+    }
+    .hamburger{display:flex;}
+
+    .hero h1{font-size:2.3rem;}
+    .hero p.subtitle{font-size:1.05rem;}
+    .services-grid{grid-template-columns:1fr;}
+    .testimonials-grid{grid-template-columns:1fr;}
+    .section-title{font-size:1.9rem;}
+    .footer-grid{grid-template-columns:1fr; gap:32px;}
+  }
+
+  .nav-overlay{
+    display:none;
+    position:fixed;
+    inset:0;
+    background:rgba(19,44,71,0.5);
+    z-index:1040;
+  }
+  .nav-overlay.active{display:block;}
+</style>
+</head>
+<body>
+
+<header>
+  <nav>
+    <a href="#inicio" class="logo">
+      <span class="logo-icon">🦷</span>
+      Clínica Dental Sonrisa
+    </a>
+
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#inicio" class="nav-link">Inicio</a></li>
+      <li><a href="#servicios" class="nav-link">Servicios</a></li>
+      <li><a href="#sobre-nosotros" class="nav-link">Sobre nosotros</a></li>
+      <li><a href="#opiniones" class="nav-link">Opiniones</a></li>
+      <li><a href="#contacto" class="nav-link">Contacto</a></li>
+      <li><a href="#contacto" class="btn btn-primary nav-mobile-cta nav-link">Pedir cita</a></li>
+    </ul>
+
+    <div class="nav-cta">
+      <a href="#contacto" class="btn btn-primary nav-link">Pedir cita</a>
+      <button class="hamburger" id="hamburger" aria-label="Abrir menú">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+</header>
+
+<div class="nav-overlay" id="navOverlay"></div>
+
+<section class="hero" id="inicio">
+  <div class="container">
+    <div class="hero-content">
+      <span class="hero-eyebrow">⭐ La clínica de confianza en Valencia</span>
+      <h1>Tu sonrisa merece los mejores profesionales</h1>
+      <p class="subtitle">Más de 15 años cuidando la salud dental de Valencia. Primera consulta gratuita.</p>
+      <div class="hero-buttons">
+        <a href="#contacto" class="btn btn-primary">Reservar cita gratuita</a>
+        <a href="#servicios" class="btn btn-outline">Conoce nuestros servicios</a>
+      </div>
+      <div class="trust-bar">
+        <span>★ 4.9</span> en Google
+        <span class="trust-divider"></span>
+        +2.000 pacientes
+        <span class="trust-divider"></span>
+        15 años de experiencia
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="services" id="servicios">
+  <div class="container">
+    <div class="center" style="max-width:650px;">
+      <span class="section-tag">Nuestros servicios</span>
+      <h2 class="section-title">Tratamientos para cada necesidad</h2>
+      <p class="section-subtitle center">Contamos con tecnología avanzada y especialistas certificados en cada área de la odontología.</p>
+    </div>
+
+    <div class="services-grid">
+      <div class="service-card" data-animate>
+        <div class="service-icon">🦷</div>
+        <h3>Implantes dentales</h3>
+        <p>Recupera tu sonrisa con implantes de última generación. Resultados naturales y duraderos.</p>
+      </div>
+      <div class="service-card" data-animate>
+        <div class="service-icon">😁</div>
+        <h3>Ortodoncia invisible</h3>
+        <p>Alinea tus dientes sin brackets metálicos. Invisalign certificado.</p>
+      </div>
+      <div class="service-card" data-animate>
+        <div class="service-icon">✨</div>
+        <h3>Blanqueamiento dental</h3>
+        <p>Sonrisa hasta 8 tonos más blanca en una sola sesión profesional.</p>
+      </div>
+      <div class="service-card" data-animate>
+        <div class="service-icon">🩺</div>
+        <h3>Endodoncia</h3>
+        <p>Salvamos tu diente natural con técnicas indoloras y precisas.</p>
+      </div>
+      <div class="service-card" data-animate>
+        <div class="service-icon">🧒</div>
+        <h3>Odontopediatría</h3>
+        <p>Cuidado dental especializado para los más pequeños de la casa.</p>
+      </div>
+      <div class="service-card" data-animate>
+        <div class="service-icon">🚨</div>
+        <h3>Urgencias dentales</h3>
+        <p>Atención inmediata cuando más lo necesitas. Llámanos.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="about" id="sobre-nosotros">
+  <div class="container">
+    <div class="center" style="max-width:650px;">
+      <span class="section-tag">Sobre nosotros</span>
+      <h2 class="section-title">¿Por qué elegirnos?</h2>
+      <p class="section-subtitle center">Combinamos experiencia, tecnología y cercanía para ofrecerte el mejor cuidado dental.</p>
+    </div>
+
+    <div class="about-grid">
+      <div class="about-card" data-animate>
+        <div class="about-icon">🔬</div>
+        <h3>Tecnología avanzada</h3>
+        <p>Escáner 3D, radiografía digital y láser dental para diagnósticos precisos.</p>
+      </div>
+      <div class="about-card" data-animate>
+        <div class="about-icon">👩‍⚕️</div>
+        <h3>Equipo especializado</h3>
+        <p>Cada tratamiento lo realiza un especialista certificado en su área.</p>
+      </div>
+      <div class="about-card" data-animate>
+        <div class="about-icon">💳</div>
+        <h3>Financiación flexible</h3>
+        <p>Planes de pago sin intereses hasta 24 meses. Sin sorpresas.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="testimonials" id="opiniones">
+  <div class="container">
+    <div class="center" style="max-width:650px;">
+      <span class="section-tag">Opiniones</span>
+      <h2 class="section-title">Lo que dicen nuestros pacientes</h2>
+      <p class="section-subtitle center">La confianza de más de 2.000 pacientes nos avala.</p>
+    </div>
+
+    <div class="testimonials-grid">
+      <div class="testimonial-card" data-animate>
+        <div class="quote-mark">&ldquo;</div>
+        <p class="quote">Tenía pánico al dentista y en Clínica Dental Sonrisa me lo quitaron desde la primera visita. Profesionales increíbles.</p>
+        <div class="testimonial-author">
+          <div class="author-avatar">MG</div>
+          <div>
+            <div class="author-name">María García</div>
+            <div class="author-treatment">Implantes</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card" data-animate>
+        <div class="quote-mark">&ldquo;</div>
+        <p class="quote">Mi hija no quería ir al dentista y ahora pregunta cuándo volvemos. El trato con los niños es excepcional.</p>
+        <div class="testimonial-author">
+          <div class="author-avatar">CR</div>
+          <div>
+            <div class="author-name">Carlos Ruiz</div>
+            <div class="author-treatment">Odontopediatría</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card" data-animate>
+        <div class="quote-mark">&ldquo;</div>
+        <p class="quote">El blanqueamiento fue rápido, sin dolor y el resultado es espectacular. Totalmente recomendable.</p>
+        <div class="testimonial-author">
+          <div class="author-avatar">LM</div>
+          <div>
+            <div class="author-name">Laura Martínez</div>
+            <div class="author-treatment">Blanqueamiento</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contacto">
+  <div class="container">
+    <div class="center" style="max-width:650px;">
+      <span class="section-tag">Contacto</span>
+      <h2 class="section-title">Reserva tu primera consulta gratuita</h2>
+      <p class="section-subtitle center">Escríbenos y nuestro equipo se pondrá en contacto contigo en menos de 24 horas.</p>
+    </div>
+
+    <div class="contact-grid">
+      <form class="contact-form" data-animate id="contactForm">
+        <div class="form-group">
+          <label for="nombre">Nombre</label>
+          <input type="text" id="nombre" name="nombre" placeholder="Tu nombre completo" required>
+        </div>
+        <div class="form-group">
+          <label for="telefono">Teléfono</label>
+          <input type="tel" id="telefono" name="telefono" placeholder="960 123 456" pattern="[0-9\s+]{9,15}" required>
+        </div>
+        <div class="form-group">
+          <label for="email">Email</label>
+          <input type="email" id="email" name="email" placeholder="tunombre@email.com" required>
+        </div>
+        <div class="form-group">
+          <label for="mensaje">Mensaje</label>
+          <textarea id="mensaje" name="mensaje" placeholder="Cuéntanos qué tratamiento te interesa..." required></textarea>
+        </div>
+        <button type="submit" class="btn btn-gold">Enviar mensaje</button>
+      </form>
+
+      <div class="contact-info" data-animate>
+        <div class="info-card">
+          <div class="info-icon">📍</div>
+          <div>
+            <h4>Dirección</h4>
+            <p>Calle Colón 42, 46004 Valencia</p>
+          </div>
+        </div>
+        <div class="info-card">
+          <div class="info-icon">📞</div>
+          <div>
+            <h4>Teléfono</h4>
+            <p>960 123 456</p>
+          </div>
+        </div>
+        <div class="info-card">
+          <div class="info-icon">🕒</div>
+          <div>
+            <h4>Horario</h4>
+            <p>Lunes a Viernes: 9:00 - 20:00<br>Sábados: 9:00 - 14:00</p>
+          </div>
+        </div>
+
+        <iframe
+          class="map-frame"
+          src="https://www.google.com/maps?q=Calle%20Col%C3%B3n%2042%2C%20Valencia&output=embed"
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+          title="Mapa Clínica Dental Sonrisa - Calle Colón 42, Valencia">
+        </iframe>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <div class="footer-logo">
+          <span class="logo-icon">🦷</span>
+          Clínica Dental Sonrisa
+        </div>
+        <p>Más de 15 años cuidando la salud dental de Valencia con tecnología avanzada y un equipo cercano y especializado.</p>
+      </div>
+
+      <div class="footer-col">
+        <h4>Enlaces rápidos</h4>
+        <ul>
+          <li><a href="#inicio" class="nav-link">Inicio</a></li>
+          <li><a href="#servicios" class="nav-link">Servicios</a></li>
+          <li><a href="#sobre-nosotros" class="nav-link">Sobre nosotros</a></li>
+          <li><a href="#opiniones" class="nav-link">Opiniones</a></li>
+          <li><a href="#contacto" class="nav-link">Contacto</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Contacto</h4>
+        <ul>
+          <li>📍 Calle Colón 42, 46004 Valencia</li>
+          <li>📞 960 123 456</li>
+          <li>🕒 L-V: 9:00-20:00 · Sáb: 9:00-14:00</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      © 2024 Clínica Dental Sonrisa. Todos los derechos reservados.
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Menú móvil
+  const hamburger = document.getElementById('hamburger');
+  const navLinks = document.getElementById('navLinks');
+  const navOverlay = document.getElementById('navOverlay');
+
+  function closeMenu(){
+    hamburger.classList.remove('active');
+    navLinks.classList.remove('active');
+    navOverlay.classList.remove('active');
+  }
+
+  hamburger.addEventListener('click', () => {
+    hamburger.classList.toggle('active');
+    navLinks.classList.toggle('active');
+    navOverlay.classList.toggle('active');
+  });
+
+  navOverlay.addEventListener('click', closeMenu);
+
+  document.querySelectorAll('.nav-link').forEach(link => {
+    link.addEventListener('click', closeMenu);
+  });
+
+  // Scroll suave (compatibilidad extra, además de CSS scroll-behavior)
+  document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+    anchor.addEventListener('click', function(e){
+      const targetId = this.getAttribute('href');
+      const target = document.querySelector(targetId);
+      if(target){
+        e.preventDefault();
+        const headerOffset = 80;
+        const elementPosition = target.getBoundingClientRect().top + window.pageYOffset;
+        window.scrollTo({ top: elementPosition - headerOffset, behavior: 'smooth' });
+      }
+    });
+  });
+
+  // Animaciones al hacer scroll
+  const animatedEls = document.querySelectorAll('[data-animate]');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if(entry.isIntersecting){
+        entry.target.classList.add('in-view');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.15 });
+
+  animatedEls.forEach(el => observer.observe(el));
+
+  // Envío de formulario (demo, sin backend)
+  const contactForm = document.getElementById('contactForm');
+  contactForm.addEventListener('submit', function(e){
+    e.preventDefault();
+    alert('¡Gracias! Hemos recibido tu mensaje. Nos pondremos en contacto contigo muy pronto.');
+    contactForm.reset();
+  });
+</script>
+
+</body>
+</html>
